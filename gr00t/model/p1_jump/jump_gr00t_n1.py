@@ -1,6 +1,6 @@
 """Distinct GR00T N1.5 + Jump model identity and strict base promotion."""
 from gr00t.model.gr00t_n1 import GR00T_N1_5
-from .action_head.jump_flow_matching_action_head import JumpFlowmatchingActionHead, freeze_jump_adapter_only
+from .jump_flow_matching_action_head import JumpFlowmatchingActionHead, freeze_jump_adapter_only
 class JumpGR00TN15(GR00T_N1_5):
     architecture_id = "gr00t_n1_5_jump"
     @classmethod

@@ -1,0 +1,17 @@
+architecture_id: gr00t_n1_5_jump
+model:
+  _target_: gr00t.model.p1_jump.jump_gr00t_n1.JumpGR00TN15
+policy:
+  _target_: gr00t.model.p1_jump.jump_policy.JumpGr00tPolicy
+action_head:
+  _target_: gr00t.model.p1_jump.jump_flow_matching_action_head.JumpFlowmatchingActionHead
+jump_module_source:
+  kind: parent_submodule
+  branch: research/p1-mvp-v3
+  commit_sha: 4f04678957053a4c0ec4d2f0bac74f0cc9208dc5
+  relative_root: ../diffusion_policy_p1_mvp
+insertion_after_block: 11
+action_horizon: 16
+inference_flow_steps: 4
+training_scope: adapter_only
+history_feature_contract: unresolved_fail_closed

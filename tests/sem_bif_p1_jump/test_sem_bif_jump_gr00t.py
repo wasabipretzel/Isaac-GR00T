@@ -2,8 +2,8 @@ from __future__ import annotations
 import torch
 import pytest
 from gr00t.model.action_head.cross_attention_dit import DiT
-from gr00t.model.action_head.jump_cross_attention_dit import GR00TJumpRuntimeInput, JumpDiT
-from gr00t.model.action_head.jump_factory import GR00TJumpAdapterConfig, build_gr00t_jump_adapter
+from gr00t.model.p1_jump.jump_cross_attention_dit import GR00TJumpRuntimeInput, JumpDiT
+from gr00t.model.p1_jump.jump_factory import GR00TJumpAdapterConfig, build_gr00t_jump_adapter
 
 def cfg():
     return dict(num_attention_heads=2, attention_head_dim=4, output_dim=3,
@@ -62,9 +62,9 @@ def test_unreviewed_zero_dimensional_contract_is_rejected():
 
 
 def test_public_jump_class_identities_import():
-    from gr00t.model.jump_gr00t_n1 import JumpGR00TN15
-    from gr00t.model.jump_policy import JumpGr00tPolicy
-    from gr00t.model.action_head.jump_flow_matching_action_head import (
+    from gr00t.model.p1_jump.jump_gr00t_n1 import JumpGR00TN15
+    from gr00t.model.p1_jump.jump_policy import JumpGr00tPolicy
+    from gr00t.model.p1_jump.jump_flow_matching_action_head import (
         JumpFlowmatchingActionHead,
     )
     assert JumpGR00TN15.architecture_id == "gr00t_n1_5_jump"
