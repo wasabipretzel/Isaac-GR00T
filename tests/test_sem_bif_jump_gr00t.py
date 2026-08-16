@@ -59,3 +59,14 @@ def test_unreviewed_zero_dimensional_contract_is_rejected():
     with pytest.raises(ValueError, match="reviewed GR00T"):
         build_gr00t_jump_adapter(GR00TJumpAdapterConfig(
             host_hidden_dim=8,context_dim=0,history_feature_dim=0,action_dim=2))
+
+
+def test_public_jump_class_identities_import():
+    from gr00t.model.jump_gr00t_n1 import JumpGR00TN15
+    from gr00t.model.jump_policy import JumpGr00tPolicy
+    from gr00t.model.action_head.jump_flow_matching_action_head import (
+        JumpFlowmatchingActionHead,
+    )
+    assert JumpGR00TN15.architecture_id == "gr00t_n1_5_jump"
+    assert JumpGr00tPolicy.__name__ == "JumpGr00tPolicy"
+    assert JumpFlowmatchingActionHead.history_feature_contract == "unresolved_fail_closed"
