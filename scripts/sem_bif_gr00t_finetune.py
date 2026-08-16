@@ -278,7 +278,7 @@ def main(config: ArgsConfig):
         # the groot dataloader requires that at least one dataset has weight 1.0
         ds_weights = ds_weights / ds_weights[0]
         print("dataset weights:", ds_weights)
-        
+
         train_dataset = LeRobotMixtureDataset(
             data_mixture=[
                 (dataset, ds_w)  # we will use equal weights for all datasets

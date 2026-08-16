@@ -102,7 +102,7 @@ def get_subset_demos_filter_key(filter_key: str, filter_key_seed: int | None, da
 
     if filter_key is None:
         return None
-    
+
     subset_demos = None
     # get the number of subset demos from the filter_key
     num_demos = int(filter_key.split("_")[0])
@@ -194,14 +194,14 @@ class LeRobotSingleDataset(Dataset):
         self._all_steps = self._get_all_steps()
         self._modality_keys = self._get_modality_keys()
         self._delta_indices = self._get_delta_indices()
-        
+
         # HACKS FOR ROBOCASA365 modalities: add the rotation types for conversion to rot6d
         state_modalities = self.metadata.modalities.state
         action_modalities = self.metadata.modalities.action
         if "base_rotation" in state_modalities:
             state_modalities["base_rotation"].rotation_type = RotationType.QUATERNION
         if "end_effector_rotation_relative" in state_modalities:
-            state_modalities["end_effector_rotation_relative"].rotation_type = RotationType.QUATERNION        
+            state_modalities["end_effector_rotation_relative"].rotation_type = RotationType.QUATERNION
         if "end_effector_rotation" in action_modalities:
             action_modalities["end_effector_rotation"].rotation_type = RotationType.AXIS_ANGLE
 
